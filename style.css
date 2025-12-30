@@ -1,0 +1,139 @@
+/* --- إعدادات عامة --- */
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    direction: rtl;
+    margin: 0;
+    height: 100vh;
+    transition: background 0.5s;
+}
+
+/* --- صفحة تسجيل الدخول --- */
+.login-page {
+    background: linear-gradient(135deg, #ff6a00, #ee0979, #8e2de2, #4a00e0); /* مزيج 4 ألوان */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: gradientShift 10s ease infinite;
+}
+
+.login-container {
+    background: linear-gradient(135deg, #ffffff, #fef9f0, #f0f8ff); /* مربع ملون فاتح */
+    padding: 30px;
+    width: 320px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: 2px solid #ccc;
+    background: linear-gradient(90deg, #ffdde1, #ee9ca7);
+    color: #333;
+    font-weight: bold;
+}
+
+button {
+    background: linear-gradient(90deg, #43e97b, #38f9d7);
+    color: white;
+    padding: 12px;
+    border: none;
+    width: 100%;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* --- لوحة المعلومات --- */
+.dashboard-page {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb); /* مزيج ألوان متدرج */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: gradientShift 12s ease infinite;
+}
+
+.card-box {
+    background: linear-gradient(135deg, #ffffff, #fef9f0, #f0f8ff); 
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    width: 350px;
+}
+
+.card-info p {
+    margin: 10px 0;
+    font-size: 18px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #ffecd2, #fcb69f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logout-btn {
+    display: block;
+    margin-top: 20px;
+    background: linear-gradient(90deg, #f7971e, #ffd200);
+    color: white;
+    padding: 12px;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.logout-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* --- صفحة تسجيل الخروج --- */
+.logout-page {
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee, #fdcbf1, #a1c4fd);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: gradientShift 15s ease infinite;
+    color: white;
+}
+
+.logout-container {
+    text-align: center;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: linear-gradient(90deg, #43e97b, #38f9d7);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.back-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* --- تأثير تدرج الألوان المتغير --- */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body, .login-page, .dashboard-page, .logout-page {
+    background-size: 400% 400%;
+}

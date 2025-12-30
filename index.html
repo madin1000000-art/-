@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دخول المشتركين - شبكة مدين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* التنسيق الزجاجي السابق مع إضافات */
+        :root {
+            --primary-gradient: linear-gradient(-45deg, #6c5ce7, #a29bfe, #00d2ff, #3a7bd5);
+            --glass: rgba(255, 255, 255, 0.15);
+        }
+        body {
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+            background: var(--primary-gradient); background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite; font-family: 'Tajawal', sans-serif;
+            overflow: hidden; margin: 0;
+        }
+        @keyframes gradientAnimation { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        
+        .login-box {
+            background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2); border-radius: 25px; padding: 40px;
+            width: 90%; max-width: 420px; text-align: center; color: white; box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        .input-group { margin-bottom: 15px; position: relative; }
+        input, select {
+            width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1); color: white; outline: none; font-size: 1rem;
+        }
+        select option { background: #3a7bd5; }
+        .extra-options { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 20px; }
+        button {
+            width: 100%; padding: 12px; border-radius: 10px; border: none; background: white;
+            color: #6c5ce7; font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        button:hover { background: #6c5ce7; color: white; transform: translateY(-2px); }
+        #error { color: #ff7675; font-size: 0.85rem; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <i class="fas fa-wifi" style="font-size: 3rem; margin-bottom: 10px;"></i>
+        <h1>شبكة مدين</h1>
+        <p style="margin-bottom: 25px; opacity: 0.8;">بوابتك لإنترنت أسرع</p>
+
+        <div class="input-group">
+            <input type="password" id="cardNumber" placeholder="أدخل رقم الكرت">
+        </div>
+
+        <div class="input-group">
+            <select id="speed">
+                <option value="" disabled selected>سرعة الإنترنت</option>
+                <option value="2M">2 ميجا (تصفح)</option>
+                <option value="5M">5 ميجا (يوتيوب)</option>
+                <option value="10M">10 ميجا (ألعاب)</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <select id="duration">
+                <option value="2h">ساعتين</option>
+                <option value="24h">يوم كامل</option>
+                <option value="week">أسبوع</option>
+            </select>
+        </div>
+
+        <div class="extra-options">
+            <label><input type="checkbox" id="remember"> تذكر بياناتي</label>
+            <a href="admin.html" style="color: white; text-decoration: none; opacity: 0.6;">دخول الإدارة</a>
+        </div>
+
+        <button onclick="login()">دخول الآن</button>
+        <p id="error"></p>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

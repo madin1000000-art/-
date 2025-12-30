@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شبكة مدين - لوحة التحكم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --accent: #00f2fe;
+            --danger: #ff4757;
+            --success: #2ed573;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top right, #2c3e50, #000000);
+            background-attachment: fixed;
+            color: white;
+            padding: 20px;
+        }
+
+        /* خلفية متحركة خفيفة */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(#6c5ce7, #00d2ff);
+            filter: blur(150px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-50%, -50%); }
+            to { transform: translate(50%, 50%); }
+        }
+
+        .dashboard-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(46, 213, 115, 0.2);
+            border: 1px solid var(--success);
+            color: var(--success);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            background: linear-gradient(to left, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* شبكة المعلومات */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 20px;
+            border: 1px dotted var(--glass-border);
+            transition: 0.3s;
+        }
+
+        .info-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.03);
+        }
+
+        .info-item i {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .info-item .label {
+            display: block;
+            font-size: 0.75rem;
+            color: #ccc;
+            margin-bottom: 5px;
+        }
+
+        .info-item .value {
+            display: block;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* شريط الاستهلاك */
+        .usage-section {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: right;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 65%; /* نسبة افتراضية */
+            height: 100%;
+            background: linear-gradient(to right, var(--accent), #6c5ce7);
+            border-radius: 10px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(45deg, var(--danger), #ff6b81);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(255, 71, 87, 0.3);
+        }
+
+        .logout-btn:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 15px 30px rgba(255, 71, 87, 0.5);
+            transform: translateY(-2px);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="dashboard-card">
+    <div class="header">
+        <div class="status-badge"><i class="fas fa-circle-check"></i> متصل الآن</div>
+        <h2>شبكة مدين الذكية</h2>
+    </div>
+
+    <div class="info-grid">
+        <div class="info-item">
+            <i class="fas fa-ticket"></i>
+            <span class="label">رقم الكرت</span>
+            <span class="value" id="card">0000</span>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-bolt"></i>
+            <span class="label">السرعة</span>
+            <span class="value" id="speed">-- Mbps</span>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-clock"></i>
+            <span class="label">الوقت المتبقي</span>
+            <span class="value" id="time" style="color: var(--accent);">01:30:00</span>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-calendar-day"></i>
+            <span class="label">تاريخ الانتهاء</span>
+            <span class="value">2025/12/31</span>
+        </div>
+    </div>
+
+    <div class="usage-section">
+        <div style="display: flex; justify-content: space-between; font-size: 0.8rem;">
+            <span>استهلاك البيانات</span>
+            <span>65%</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+    </div>
+
+    <a href="logout.html" class="logout-btn">
+        <i class="fas fa-power-off"></i> قطع الاتصال والخروج
+    </a>
+</div>
+
+<script>
+    // جلب البيانات مع تأثير كتابة بسيط
+    document.getElementById("card").innerText = localStorage.getItem("card") || "102938";
+    document.getElementById("speed").innerText = localStorage.getItem("speed") || "5 ميجا";
+
+    // عداد وقت بسيط (تجريبي)
+    let timeParts = "01:30:00".split(":");
+    let totalSeconds = (+timeParts[0]) * 3600 + (+timeParts[1]) * 60 + (+timeParts[2]);
+
+    setInterval(() => {
+        if(totalSeconds > 0) {
+            totalSeconds--;
+            let h = Math.floor(totalSeconds / 3600).toString().padStart(2, '0');
+            let m = Math.floor((totalSeconds % 3600) / 60).toString().padStart(2, '0');
+            let s = (totalSeconds % 60).toString().padStart(2, '0');
+            document.getElementById("time").innerText = `${h}:${m}:${s}`;
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>
